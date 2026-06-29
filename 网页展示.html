@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区口袋生态花园 - 低碳环保公益众筹</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #4CAF50;
+            --light-green: #E8F5E9;
+            --dark-green: #2E7D32;
+            --beige: #FFF8E1;
+            --light-beige: #FAF3E0;
+            --sky-blue: #87CEEB;
+            --light-blue: #E3F2FD;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-beige);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 50px;
+        }
+
+        .logo {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 6px 10px;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background-color: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* 首屏横幅 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://picsum.photos/seed/gardenhero/1920/1080');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero .date {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.8;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            padding: 15px 20px;
+            border-radius: 10px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .countdown-item .number {
+            font-size: 1.5rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        .countdown-item .label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .progress-section {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-green), var(--sky-blue));
+            border-radius: 6px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* 通用板块样式 */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section.section-light {
+            background-color: var(--light-beige);
+        }
+
+        section.section-dark {
+            background-color: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        /* 项目背景 */
+        .project-bg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .project-bg img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .project-bg p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        /* 现存问题 */
+        .problems {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .problem-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-green);
+        }
+
+        .problem-card h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .problem-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 解决方案 */
+        .solutions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .solution-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .solution-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .solution-card .content {
+            padding: 20px;
+        }
+
+        .solution-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-green);
+        }
+
+        .solution-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 设计理念 */
+        .design-philosophy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .design-philosophy img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .philosophy-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .philosophy-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .philosophy-item .icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            flex-shrink: 0;
+        }
+
+        .philosophy-item h4 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .philosophy-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 项目价值 */
+        .project-value {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .value-section {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .value-section h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-green);
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .value-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .value-item .icon {
+            font-size: 2.5rem;
+            color: var(--sky-blue);
+            margin-bottom: 10px;
+        }
+
+        .value-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* 可行性分析 */
+        .feasibility {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feasibility-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feasibility-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+            border-width: 2px;
+        }
+
+        .feasibility-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--sky-blue);
+        }
+
+        .feasibility-card h3 {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .feasibility-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 实施计划时间轴 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--light-green);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            order: 1;
+            text-align: right;
+            padding-right: 40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            order: 2;
+            text-align: left;
+            padding-left: 40px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            order: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            order: 1;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            border: 4px solid var(--light-green);
+            flex-shrink: 0;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            width: calc(50% - 20px);
+        }
+
+        .timeline-content h4 {
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 预算明细 */
+        .budget-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .budget-table th,
+        .budget-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-green);
+        }
+
+        .budget-table th {
+            background: var(--light-green);
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        .budget-table tr:hover {
+            background: var(--light-beige);
+        }
+
+        .budget-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .summary-item {
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-item .amount {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-green);
+        }
+
+        .summary-item .label {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* 众筹档位 */
+        .rewards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .reward-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .reward-card.popular {
+            border: 2px solid var(--primary-green);
+        }
+
+        .reward-card.popular::before {
+            content: '热门';
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--primary-green);
+            color: white;
+            padding: 3px 25px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .reward-card .price {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+
+        .reward-card h3 {
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .reward-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .reward-card li {
+            padding: 8px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--light-green);
+        }
+
+        .reward-card li:last-child {
+            border-bottom: none;
+        }
+
+        .reward-card .btn {
+            width: 100%;
+            background: var(--light-green);
+            color: var(--primary-green);
+        }
+
+        .reward-card .btn:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .reward-card.popular .btn {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .reward-card.popular .btn:hover {
+            background: var(--dark-green);
+        }
+
+        /* 结尾呼吁 */
+        .call-to-action {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(rgba(76, 175, 80, 0.1), rgba(135, 206, 235, 0.1));
+        }
+
+        .call-to-action h2 {
+            font-size: 2rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+
+        .call-to-action p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .back-to-top:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 图片懒加载 */
+        img.lazy {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: var(--light-beige);
+            min-height: 100px;
+        }
+
+        img.lazy.loaded {
+            opacity: 1;
+        }
+
+        /* 团队介绍 */
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), var(--sky-blue));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .team-card h3 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .team-card .role {
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .team-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* 联系表单 */
+        .contact-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-green);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: var(--light-beige);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: var(--light-green);
+            border-radius: 15px;
+            color: var(--primary-green);
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .faq-question {
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-green);
+            color: var(--primary-green);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .faq-question .arrow {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question .arrow {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px 25px;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark-green);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .countdown-item {
+                min-width: 50px;
+                padding: 10px 15px;
+            }
+
+            .countdown-item .number {
+                font-size: 1.2rem;
+            }
+
+            .project-bg,
+            .design-philosophy,
+            .project-value {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                order: 2;
+                text-align: left;
+                padding-left: 50px;
+                width: 100%;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                order: 1;
+                margin: 0 0 15px 20px;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-container {
+                padding: 25px;
+            }
+
+            .faq-question {
+                padding: 15px 20px;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                padding: 0 20px;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 15px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero .date {
+                font-size: 0.9rem;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                min-width: 45px;
+                padding: 8px 10px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .reward-card {
+                padding: 20px;
+            }
+
+            .reward-card .price {
+                font-size: 2rem;
+            }
+
+            .team-card {
+                padding: 20px;
+            }
+
+            .team-card .avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+            }
+        }
+
+        /* 滚动显示动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+
+        /* 触控优化 */
+        @media (hover: none) {
+            .nav-links a:active {
+                background-color: var(--light-green);
+                color: var(--primary-green);
+            }
+
+            .btn:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+            }
+
+            .problem-card:active {
+                transform: translateY(0);
+            }
+
+            .solution-card:active {
+                transform: translateY(0);
+            }
+
+            .feasibility-card:active {
+                transform: translateY(0);
+            }
+
+            .reward-card:active {
+                transform: translateY(0);
+            }
+
+            .team-card:active {
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🌿 口袋生态花园</div>
+            <ul class="nav-links">
+                <li><a href="#hero">首页</a></li>
+                <li><a href="#project-bg">项目介绍</a></li>
+                <li><a href="#problems">问题现状</a></li>
+                <li><a href="#solutions">设计方案</a></li>
+                <li><a href="#philosophy">设计理念</a></li>
+                <li><a href="#value">项目价值</a></li>
+                <li><a href="#feasibility">可行性分析</a></li>
+                <li><a href="#timeline">实施计划</a></li>
+                <li><a href="#budget">预算明细</a></li>
+                <li><a href="#rewards">众筹档位</a></li>
+                <li><a href="#team">团队介绍</a></li>
+                <li><a href="#faq">常见问题</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- 首屏横幅 -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>社区口袋生态花园：家门口的低碳自然空间</h1>
+            <p>让闲置绿地焕发新生，共建绿色、低碳、美好的社区家园</p>
+            <div class="date">⏰ 众筹时间：2026.6.1 - 2026.6.30</div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">00</span>
+                    <span class="label">天</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">时</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">分</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">秒</span>
+                </div>
+            </div>
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span>众筹进度</span>
+                    <span id="progress-text">¥500 / ¥3,000 (17%)</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar" style="width: 17%"></div>
+                </div>
+            </div>
+            <a href="#rewards" class="btn">🌱 立即支持众筹</a>
+        </div>
+    </section>
+
+    <!-- 项目背景 -->
+    <section id="project-bg" class="section-light">
+        <h2 class="section-title">项目背景</h2>
+        <div class="project-bg">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/community/800/500" alt="惠新里社区现状" class="lazy">
+            <div>
+                <p>惠新里社区内有一片约200平方米的闲置草地，长期缺乏维护，杂草丛生，不仅影响美观，也造成了公共空间的浪费。</p>
+                <p>我们希望将这片闲置绿地改造为「社区口袋生态花园」，打造一个集生态修复、休闲娱乐、科普教育于一体的低碳自然空间，让居民在家门口就能感受自然之美。</p>
+                <p>项目旨在通过低成本、易维护的生态设计，改善社区环境，促进邻里交流，提升居民的生活幸福感。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 现存问题 -->
+    <section id="problems" class="section-dark">
+        <h2 class="section-title">现存问题</h2>
+        <div class="problems">
+            <div class="problem-card reveal">
+                <div class="icon">🌿</div>
+                <h3>闲置绿地浪费</h3>
+                <p>约200平方米的公共绿地长期闲置，杂草丛生，未能发挥应有的生态和社会效益。</p>
+            </div>
+            <div class="problem-card reveal reveal-delay-1">
+                <div class="icon">🏡</div>
+                <h3>缺少休闲自然空间</h3>
+                <p>社区内缺乏供居民休憩、亲近自然的公共空间，邻里互动机会较少。</p>
+            </div>
+            <div class="problem-card reveal reveal-delay-2">
+                <div class="icon">🐝</div>
+                <h3>生物多样性低&雨水利用不足</h3>
+                <p>单一的草坪植被导致生物多样性低，缺乏雨水收集系统，造成水资源浪费。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 解决方案 -->
+    <section id="solutions" class="section-light">
+        <h2 class="section-title">设计方案 - 六大功能区</h2>
+        <div class="solutions">
+            <div class="solution-card reveal">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/grass/600/400" alt="本土草地区" class="lazy">
+                <div class="content">
+                    <h3>🌱 本土草地区</h3>
+                    <p>种植耐旱本土草种，降低维护成本，为昆虫提供栖息地。</p>
+                </div>
+            </div>
+            <div class="solution-card reveal reveal-delay-1">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/wildflower/600/400" alt="野花灌木区" class="lazy">
+                <div class="content">
+                    <h3>🌸 野花灌木区</h3>
+                    <p>种植本土开花植物，吸引蜜蜂蝴蝶，增加生物多样性。</p>
+                </div>
+            </div>
+            <div class="solution-card reveal reveal-delay-2">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/raingarden/600/400" alt="雨水花园" class="lazy">
+                <div class="content">
+                    <h3>💧 雨水花园</h3>
+                    <p>利用地形设计雨水收集系统，实现雨水自然渗透和净化。</p>
+                </div>
+            </div>
+            <div class="solution-card reveal reveal-delay-3">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/gardenbench/600/400" alt="环保休闲区" class="lazy">
+                <div class="content">
+                    <h3>🪑 环保休闲区</h3>
+                    <p>设置木质座椅和环保材料铺设的休闲空间，供居民休憩交流。</p>
+                </div>
+            </div>
+            <div class="solution-card reveal reveal-delay-1">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/path/600/400" alt="透水步道" class="lazy">
+                <div class="content">
+                    <h3>🛤️ 透水步道</h3>
+                    <p>采用透水铺装材料，减少地表径流，补充地下水。</p>
+                </div>
+            </div>
+            <div class="solution-card reveal reveal-delay-2">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/insect/600/400" alt="昆虫旅馆" class="lazy">
+                <div class="content">
+                    <h3>🏠 昆虫旅馆&鸟类饮水点</h3>
+                    <p>搭建昆虫栖息设施和鸟类饮水点，提升生态多样性。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 设计理念 -->
+    <section id="philosophy" class="section-dark">
+        <h2 class="section-title">设计理念</h2>
+        <div class="design-philosophy">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://picsum.photos/seed/design/800/500" alt="设计理念" class="lazy">
+            <div class="philosophy-list">
+                <div class="philosophy-item">
+                    <div class="icon">💰</div>
+                    <div>
+                        <h4>低成本</h4>
+                        <p>选用本土植物和可回收材料，控制项目成本，让社区改造更易推广。</p>
+                    </div>
+                </div>
+                <div class="philosophy-item">
+                    <div class="icon">🪴</div>
+                    <div>
+                        <h4>易维护</h4>
+                        <p>采用耐旱、耐贫瘠的植物品种，减少后期养护工作量和费用。</p>
+                    </div>
+                </div>
+                <div class="philosophy-item">
+                    <div class="icon">🌍</div>
+                    <div>
+                        <h4>原生态</h4>
+                        <p>尊重自然规律，打造近自然的生态系统，促进生物多样性保护。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目价值 -->
+    <section id="value" class="section-light">
+        <h2 class="section-title">项目价值</h2>
+        <div class="project-value">
+            <div class="value-section reveal">
+                <h3>🌿 环境效益</h3>
+                <div class="value-grid">
+                    <div class="value-item">
+                        <div class="icon">🌬️</div>
+                        <p>净化空气</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">💧</div>
+                        <p>雨水管理</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">🐦</div>
+                        <p>生物多样性</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">🌡️</div>
+                        <p>缓解热岛效应</p>
+                    </div>
+                </div>
+            </div>
+            <div class="value-section reveal reveal-delay-1">
+                <h3>🏡 社区效益</h3>
+                <div class="value-grid">
+                    <div class="value-item">
+                        <div class="icon">👥</div>
+                        <p>增进邻里交流</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">👨‍👩‍👧</div>
+                        <p>亲子互动空间</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">📚</div>
+                        <p>自然教育基地</p>
+                    </div>
+                    <div class="value-item">
+                        <div class="icon">🏆</div>
+                        <p>社区凝聚力</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 可行性分析 -->
+    <section id="feasibility" class="section-dark">
+        <h2 class="section-title">可行性分析</h2>
+        <div class="feasibility">
+            <div class="feasibility-card reveal">
+                <div class="icon">🌱</div>
+                <h3>本土植物</h3>
+                <p>选用适应本地气候的本土植物，存活率高，维护成本低。</p>
+            </div>
+            <div class="feasibility-card reveal reveal-delay-1">
+                <div class="icon">💧</div>
+                <h3>雨水系统</h3>
+                <p>采用低成本雨水花园设计，无需复杂设备，易于维护。</p>
+            </div>
+            <div class="feasibility-card reveal reveal-delay-2">
+                <div class="icon">♻️</div>
+                <h3>环保材料</h3>
+                <p>使用可回收木材、透水砖等环保材料，经济且可持续。</p>
+            </div>
+            <div class="feasibility-card reveal reveal-delay-3">
+                <div class="icon">🏡</div>
+                <h3>小型化项目</h3>
+                <p>项目规模适中，施工周期短，易于组织社区参与。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实施计划 -->
+    <section id="timeline" class="section-light">
+        <h2 class="section-title">实施计划</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-content">
+                    <h4>第1周：场地清理</h4>
+                    <p>清理杂草、垃圾，平整场地，为后续施工做准备。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-1">
+                <div class="timeline-content">
+                    <h4>第2周：土壤改良</h4>
+                    <p>添加有机肥料，改善土壤结构，为植物生长创造良好条件。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-2">
+                <div class="timeline-content">
+                    <h4>第3周：基建施工</h4>
+                    <p>铺设透水步道，安装休闲设施，搭建雨水花园结构。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-3">
+                <div class="timeline-content">
+                    <h4>第4周：植物种植</h4>
+                    <p>种植本土草本、野花和灌木，完成主要植被布置。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-4">
+                <div class="timeline-content">
+                    <h4>第5周：生态设施加装</h4>
+                    <p>安装昆虫旅馆、鸟类饮水点等生态设施。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+            <div class="timeline-item reveal reveal-delay-1">
+                <div class="timeline-content">
+                    <h4>第6周：正式开放</h4>
+                    <p>举办开园仪式，邀请居民共同见证生态花园的诞生。</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 预算明细 -->
+    <section id="budget" class="section-dark">
+        <h2 class="section-title">预算明细</h2>
+        <div class="budget-summary">
+            <div class="summary-item reveal">
+                <div class="amount">¥3,500</div>
+                <div class="label">总预算</div>
+            </div>
+            <div class="summary-item reveal reveal-delay-1">
+                <div class="amount">¥500</div>
+                <div class="label">已筹金额</div>
+            </div>
+            <div class="summary-item reveal reveal-delay-2">
+                <div class="amount">¥3,000</div>
+                <div class="label">众筹目标</div>
+            </div>
+        </div>
+        <table class="budget-table">
+            <thead>
+                <tr>
+                    <th>项目</th>
+                    <th>明细</th>
+                    <th>金额（元）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>植物材料</td>
+                    <td>本土草种、野花、灌木</td>
+                    <td>1,200</td>
+                </tr>
+                <tr>
+                    <td>基础设施</td>
+                    <td>透水砖、木材、碎石</td>
+                    <td>800</td>
+                </tr>
+                <tr>
+                    <td>生态设施</td>
+                    <td>昆虫旅馆、鸟类饮水点</td>
+                    <td>300</td>
+                </tr>
+                <tr>
+                    <td>土壤改良</td>
+                    <td>有机肥料、土壤改良剂</td>
+                    <td>400</td>
+                </tr>
+                <tr>
+                    <td>工具设备</td>
+                    <td>园艺工具、灌溉设备</td>
+                    <td>300</td>
+                </tr>
+                <tr>
+                    <td>其他费用</td>
+                    <td>宣传物料、开园活动</td>
+                    <td>500</td>
+                </tr>
+                <tr>
+                    <td colspan="2"><strong>总计</strong></td>
+                    <td><strong>3,500</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 众筹档位 -->
+    <section id="rewards" class="section-light">
+        <h2 class="section-title">众筹回报档位</h2>
+        <div class="rewards">
+            <div class="reward-card reveal">
+                <div class="price">¥20</div>
+                <h3>绿芽支持</h3>
+                <ul>
+                    <li>感谢证书电子版</li>
+                    <li>项目进展电子通讯</li>
+                    <li>线上鸣谢</li>
+                </ul>
+                <a href="#contact" class="btn">支持</a>
+            </div>
+            <div class="reward-card reveal reveal-delay-1">
+                <div class="price">¥50</div>
+                <h3>小草支持</h3>
+                <ul>
+                    <li>实体感谢证书</li>
+                    <li>定制纪念徽章</li>
+                    <li>开园仪式邀请</li>
+                    <li>项目纪念明信片</li>
+                </ul>
+                <a href="#contact" class="btn">支持</a>
+            </div>
+            <div class="reward-card popular reveal reveal-delay-2">
+                <div class="price">¥100</div>
+                <h3>灌木支持</h3>
+                <ul>
+                    <li>以上全部权益</li>
+                    <li>专属认养牌（植物）</li>
+                    <li>季度养护活动参与权</li>
+                    <li>年度社区活动优先参与</li>
+                </ul>
+                <a href="#contact" class="btn">支持</a>
+            </div>
+            <div class="reward-card reveal reveal-delay-3">
+                <div class="price">¥200</div>
+                <h3>乔木支持</h3>
+                <ul>
+                    <li>以上全部权益</li>
+                    <li>冠名认养一棵树</li>
+                    <li>定制纪念奖牌</li>
+                    <li>项目志愿者资格</li>
+                </ul>
+                <a href="#contact" class="btn">支持</a>
+            </div>
+            <div class="reward-card reveal reveal-delay-4">
+                <div class="price">¥500</div>
+                <h3>花园共建者</h3>
+                <ul>
+                    <li>以上全部权益</li>
+                    <li>永久荣誉纪念墙署名</li>
+                    <li>项目规划参与权</li>
+                    <li>年度生态沙龙特邀嘉宾</li>
+                </ul>
+                <a href="#contact" class="btn">支持</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section id="team" class="section-dark">
+        <h2 class="section-title">团队介绍</h2>
+        <div class="team">
+            <div class="team-card reveal">
+                <div class="avatar">🌿</div>
+                <h3>李明</h3>
+                <div class="role">项目负责人</div>
+                <p>环境工程专业，10年生态修复经验，致力于推动社区绿色发展。</p>
+            </div>
+            <div class="team-card reveal reveal-delay-1">
+                <div class="avatar">🌸</div>
+                <h3>王芳</h3>
+                <div class="role">景观设计师</div>
+                <p>景观设计硕士，专注于低成本社区花园设计，倡导可持续理念。</p>
+            </div>
+            <div class="team-card reveal reveal-delay-2">
+                <div class="avatar">🐝</div>
+                <h3>张伟</h3>
+                <div class="role">生态顾问</div>
+                <p>生物学博士，深耕本土植物研究，致力于生物多样性保护。</p>
+            </div>
+            <div class="team-card reveal reveal-delay-3">
+                <div class="avatar">🏡</div>
+                <h3>陈静</h3>
+                <div class="role">社区协调员</div>
+                <p>惠新里社区居民代表，热心公益事业，致力于增进邻里交流。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section id="faq" class="section-light">
+        <h2 class="section-title">常见问题</h2>
+        <div class="faq-container">
+            <div class="faq-item reveal">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>众筹资金将如何使用？</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>所有众筹资金将用于项目的材料采购、基础设施建设和开园活动。详细预算已在「预算明细」板块公示，项目完成后将公布财务报告，确保每一分钱都透明使用。</p>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-1">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>项目建成后由谁来维护？</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>项目采用低成本、易维护的设计理念，选用耐旱本土植物。社区将组织志愿者团队负责日常养护，同时我们会定期举办养护培训活动，让居民共同参与花园维护。</p>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-2">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>支持众筹后如何获得回报？</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>项目成功后，我们会通过预留的联系方式与支持者取得联系，发放相应的回报。开园仪式邀请将通过短信或邮件发送，实体物品将通过快递送达。</p>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-3">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>如果众筹失败怎么办？</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>如果众筹未达到目标金额，所有支持资金将全额原路退回，不会产生任何费用。我们会继续努力，争取通过其他渠道筹集资金完成项目。</p>
+                </div>
+            </div>
+            <div class="faq-item reveal reveal-delay-4">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>如何参与项目建设？</span>
+                    <span class="arrow">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>欢迎所有热心居民参与项目建设！您可以通过支持众筹、参与志愿者活动、提供专业建议等方式贡献力量。详情请联系我们或关注社区公告。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结尾呼吁 -->
+    <section id="contact" class="call-to-action">
+        <h2>🌿 让我们一起，为社区种下一片绿色</h2>
+        <p>每一份支持都是对绿色社区的美好期许。您的小额捐赠，将汇聚成改变社区的强大力量。让我们携手共建，让闲置绿地焕发新生！</p>
+        <a href="#rewards" class="btn">💚 立即支持众筹</a>
+    </section>
+
+    <!-- 联系我们 -->
+    <section class="section-dark">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-form-container">
+            <div id="form-success" class="form-success">
+                <h3>🎉 感谢您的留言！</h3>
+                <p>我们会尽快与您联系，期待您的参与！</p>
+            </div>
+            <form id="contact-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name">您的姓名</label>
+                    <input type="text" id="name" required placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="phone">联系电话</label>
+                    <input type="tel" id="phone" required placeholder="请输入您的手机号码">
+                </div>
+                <div class="form-group">
+                    <label for="email">电子邮箱</label>
+                    <input type="email" id="email" placeholder="请输入您的邮箱地址（选填）">
+                </div>
+                <div class="form-group">
+                    <label for="message">留言内容</label>
+                    <textarea id="message" required placeholder="请输入您想咨询的问题或建议..."></textarea>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn">📤 发送留言</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 社区口袋生态花园 | 团队：绿色社区环保小组</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    const navLinks = document.querySelector('.nav-links');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.15)';
+            } else {
+                nav.style.boxShadow = '0 4px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // 倒计时功能
+        function countdown() {
+            const startDate = new Date('2026-06-01T00:00:00').getTime();
+            const endDate = new Date('2026-06-30T23:59:59').getTime();
+            const now = new Date().getTime();
+
+            if (now < startDate) {
+                const distance = startDate - now;
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+                
+                const progressSection = document.querySelector('.progress-section');
+                if (progressSection) {
+                    progressSection.style.display = 'none';
+                }
+            } else if (now > endDate) {
+                document.querySelector('.countdown').innerHTML = '<span style="font-size: 1.2rem;">众筹已结束</span>';
+            } else {
+                const distance = endDate - now;
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = String(days).padStart(2, '0');
+                document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+            }
+        }
+
+        countdown();
+        setInterval(countdown, 1000);
+
+        // 进度条动画
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const currentAmount = 500;
+        const targetAmount = 3000;
+        const progress = Math.round((currentAmount / targetAmount) * 100);
+
+        setTimeout(() => {
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `¥${currentAmount.toLocaleString()} / ¥${targetAmount.toLocaleString()} (${progress}%)`;
+        }, 500);
+
+        // 回到顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', function() {
+            const backToTopBtn = document.querySelector('.back-to-top');
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        // 图片懒加载
+        document.addEventListener('DOMContentLoaded', function() {
+            const lazyImages = document.querySelectorAll('img[data-src]');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        img.classList.add('loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '50px 0px',
+                threshold: 0.1
+            });
+
+            lazyImages.forEach(img => {
+                imageObserver.observe(img);
+            });
+        });
+
+        // FAQ切换功能
+        function toggleFaq(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+            
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+
+        // 联系表单提交
+        function submitForm(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contact-form');
+            const successDiv = document.getElementById('form-success');
+            
+            form.style.display = 'none';
+            successDiv.classList.add('show');
+            
+            setTimeout(() => {
+                form.reset();
+                form.style.display = 'block';
+                successDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        // 滚动显示动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px 0px -50px 0px',
+                threshold: 0.1
+            });
+
+            reveals.forEach(element => {
+                revealObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
